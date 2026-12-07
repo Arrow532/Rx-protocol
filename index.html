@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Remix Rx Protocol 6.0</title>
+    <meta name="description" content="Simple, fully customizable mobile-first medical protocol and clinical guideline reference library for doctors and healthcare professionals." />
+    <meta property="og:title" content="Remix Rx Protocol 6.0" />
+    <meta property="og:description" content="Simple, fully customizable mobile-first medical protocol and clinical guideline reference library for doctors and healthcare professionals." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta id="theme-color-meta" name="theme-color" content="#F5F7FA" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Rx Protocol" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function() {
+        try {
+          var raw = localStorage.getItem('rx_protocol_settings');
+          var settings = raw ? JSON.parse(raw) : null;
+          var theme = settings && settings.theme ? settings.theme : 'system';
+          var isDark = theme === 'dark' || (theme !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var meta = document.getElementById('theme-color-meta');
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            if (meta) meta.setAttribute('content', '#0B0F17');
+          } else {
+            document.documentElement.classList.remove('dark');
+            if (meta) meta.setAttribute('content', '#F5F7FA');
+          }
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F5F7FA] text-[#0F172A] antialiased selection:bg-[#007AFF]/15 selection:text-[#0F172A] dark:bg-[#0B0F17] dark:text-[#ECEFF4] dark:selection:bg-[#38BDF8]/22 dark:selection:text-white min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

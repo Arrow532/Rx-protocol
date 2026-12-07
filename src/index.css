@@ -1,0 +1,1968 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   RX PROTOCOL — 2026 TACTILE CLINICAL WORKSPACE DESIGN SYSTEM
+   Porcelain Light & Cool Deep Midnight · Liquid Glass Surfaces
+   ============================================================================ */
+
+:root {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --bg-canvas: #F5F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-secondary: #EEF2F7;
+  --bg-tertiary: #E2E8F0;
+
+  --ink-primary: #0F172A;
+
+  --separator: rgba(15, 23, 42, 0.075);
+  --separator-strong: rgba(15, 23, 42, 0.14);
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-tertiary: #5E6B7E;
+
+  --radius-card: 18px;
+  --radius-control: 14px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.045);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 18px -8px rgba(15, 23, 42, 0.06);
+  --shadow-modal: 0 32px 80px -16px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.08);
+
+  --ease-clinical: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Restrained Clinical Surface Tokens (Light — Crisp Porcelain) */
+  --glass-bg-1: #EDF2F7;
+  --glass-border-1: rgba(15, 23, 42, 0.075);
+
+  --glass-bg-2: #FFFFFF;
+  --glass-bg-2-hover: #FFFFFF;
+  --glass-border-2: rgba(15, 23, 42, 0.08);
+
+  --glass-blur-3: 10px;
+  --glass-sat-3: 115%;
+  --glass-bg-3-sidebar: rgba(244, 247, 251, 0.96);
+  --glass-bg-3-header: rgba(245, 247, 250, 0.94);
+
+  --glass-blur-4: 12px;
+  --glass-sat-4: 120%;
+  --glass-bg-4: rgba(255, 255, 255, 0.95);
+  --glass-border-4: rgba(15, 23, 42, 0.09);
+
+  --glass-bg-5: #FFFFFF;
+  --glass-border-5: rgba(15, 23, 42, 0.1);
+  --glass-scrim: rgba(15, 23, 42, 0.36);
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Calm Obsidian-Slate Night-Shift Palette (low glare, high bedside legibility) */
+  --bg-canvas: #0B0F17;
+  --bg-surface: #131A27;
+  --bg-elevated: #182132;
+  --bg-secondary: #1D273A;
+  --bg-tertiary: #26334B;
+
+  --ink-primary: #ECEFF4;
+
+  --separator: rgba(226, 236, 255, 0.085);
+  --separator-strong: rgba(226, 236, 255, 0.155);
+
+  --text-primary: #ECEFF4;
+  --text-secondary: #A1B0C4;
+  --text-tertiary: #8494AC;
+
+  --shadow-xs: 0 1px 2px rgba(2, 6, 16, 0.36);
+  --shadow-card: 0 2px 10px -3px rgba(2, 6, 16, 0.44);
+  --shadow-modal: 0 28px 72px -16px rgba(2, 6, 16, 0.8), 0 0 0 1px rgba(226, 236, 255, 0.1);
+
+  /* Restrained Clinical Surface Tokens (Dark — Calm Obsidian Slate) */
+  --glass-bg-1: #101725;
+  --glass-border-1: rgba(226, 236, 255, 0.08);
+
+  --glass-bg-2: #141C2B;
+  --glass-bg-2-hover: #182235;
+  --glass-border-2: rgba(226, 236, 255, 0.09);
+
+  --glass-bg-3-sidebar: rgba(13, 19, 31, 0.96);
+  --glass-bg-3-header: rgba(11, 15, 23, 0.93);
+
+  --glass-bg-4: rgba(20, 28, 43, 0.95);
+  --glass-border-4: rgba(226, 236, 255, 0.12);
+
+  --glass-bg-5: #141C2B;
+  --glass-border-5: rgba(226, 236, 255, 0.12);
+  --glass-scrim: rgba(2, 6, 16, 0.62);
+
+  color-scheme: dark;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .safe-area-inset-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .safe-area-inset-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Clean Section Kicker Label */
+  .apple-section-label {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    color: var(--text-tertiary);
+  }
+}
+
+@layer components {
+  /* Unified Page Shell Grammar across all 5 Primary Tabs */
+  .page-shell {
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 1.125rem;
+    padding-bottom: 7.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .page-shell {
+      padding-left: 1.75rem;
+      padding-right: 1.75rem;
+      padding-top: 1.75rem;
+      padding-bottom: 4rem;
+    }
+  }
+
+  /* ==========================================================================
+     TIER 2: Primary Content Surfaces (Clean Solid Tactile Cards)
+     ========================================================================== */
+  .surface-card {
+    background-color: var(--glass-bg-2);
+    border: 1px solid var(--glass-border-2);
+    border-radius: var(--radius-card);
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.035),
+      0 4px 14px -8px rgba(15, 23, 42, 0.07);
+  }
+
+  .dark .surface-card {
+    border-color: var(--glass-border-2);
+    box-shadow:
+      0 2px 10px -3px rgba(2, 6, 16, 0.45),
+      0 8px 20px -12px rgba(2, 6, 16, 0.4);
+  }
+
+  /* ==========================================================================
+     TIER 3: Chrome, Navigation, Headers & Inputs (Restrained Subtle Frost)
+     ========================================================================== */
+  /* Desktop Navigation Sidebar */
+  .glass-sidebar {
+    background-color: var(--glass-bg-3-sidebar);
+    backdrop-filter: blur(var(--glass-blur-3)) saturate(var(--glass-sat-3));
+    -webkit-backdrop-filter: blur(var(--glass-blur-3)) saturate(var(--glass-sat-3));
+    box-shadow: 1px 0 16px -10px rgba(15, 23, 42, 0.07);
+  }
+
+  .dark .glass-sidebar {
+    background-color: var(--glass-bg-3-sidebar);
+    box-shadow: 1px 0 20px -8px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Sticky Top Bars (Mobile Scrolled Header, Reader Header, Drawer Header) */
+  .glass-header {
+    background-color: var(--glass-bg-3-header);
+    backdrop-filter: blur(var(--glass-blur-3)) saturate(var(--glass-sat-3));
+    -webkit-backdrop-filter: blur(var(--glass-blur-3)) saturate(var(--glass-sat-3));
+    box-shadow:
+      0 2px 12px -6px rgba(15, 23, 42, 0.07),
+      inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+  }
+
+  .dark .glass-header {
+    background-color: var(--glass-bg-3-header);
+    box-shadow:
+      0 4px 16px -6px rgba(0, 0, 0, 0.4),
+      inset 0 -1px 0 rgba(226, 236, 255, 0.08);
+  }
+
+  /* Jewel-Finish Brand Squircle & Primary Action Glow */
+  .jewel-badge {
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+
+  .dark .jewel-badge {
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.32),
+      0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  /* Header Utility Icon Button */
+  .glass-icon-btn {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.085);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .dark .glass-icon-btn {
+    background-color: #182235;
+    border-color: rgba(226, 236, 255, 0.11);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  }
+
+  /* ==========================================================================
+     TIER 4: Floating Dock, Active Tray & Popovers (Subtle Frost, High Opacity)
+     ========================================================================== */
+  .glass-dock {
+    position: relative;
+    background-color: var(--glass-bg-4);
+    backdrop-filter: blur(var(--glass-blur-4)) saturate(var(--glass-sat-4));
+    -webkit-backdrop-filter: blur(var(--glass-blur-4)) saturate(var(--glass-sat-4));
+    border: 1px solid var(--glass-border-4);
+    box-shadow:
+      0 12px 32px -10px rgba(15, 23, 42, 0.16),
+      0 2px 8px -2px rgba(15, 23, 42, 0.06);
+  }
+
+  .dark .glass-dock {
+    background-color: var(--glass-bg-4);
+    border-color: var(--glass-border-4);
+    box-shadow:
+      0 16px 38px -10px rgba(2, 6, 16, 0.78),
+      0 4px 12px -4px rgba(2, 6, 16, 0.5);
+  }
+
+  .dock-svg-shadow {
+    filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.12));
+  }
+
+  .dark .dock-svg-shadow {
+    filter: drop-shadow(0 10px 22px rgba(2, 6, 16, 0.68));
+  }
+
+  .glass-popover {
+    background-color: #FFFFFF;
+    border: 1px solid var(--glass-border-4);
+    box-shadow:
+      0 16px 38px -10px rgba(15, 23, 42, 0.16),
+      0 4px 10px -2px rgba(15, 23, 42, 0.05);
+  }
+
+  .dark .glass-popover {
+    background-color: #162033;
+    border-color: var(--glass-border-4);
+    box-shadow:
+      0 20px 44px -10px rgba(2, 6, 16, 0.78);
+  }
+
+  /* ==========================================================================
+     TIER 5: Modal Scrim & Crisp Solid Modal Surfaces
+     ========================================================================== */
+  .glass-backdrop {
+    background-color: var(--glass-scrim);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+  @media (max-width: 767px) {
+    .glass-sidebar,
+    .glass-header,
+    .glass-dock,
+    .glass-backdrop {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .glass-header {
+      background-color: var(--bg-canvas);
+    }
+
+    .glass-dock {
+      background-color: var(--bg-elevated);
+    }
+
+    .dock-svg-shadow {
+      filter: none;
+    }
+  }
+
+  .glass-layer-modal {
+    background-color: var(--glass-bg-5);
+    border-color: var(--glass-border-5);
+    box-shadow:
+      0 24px 64px -14px rgba(15, 23, 42, 0.22),
+      0 6px 18px -6px rgba(15, 23, 42, 0.08);
+  }
+
+  .dark .glass-layer-modal {
+    background-color: var(--glass-bg-5);
+    border-color: var(--glass-border-5);
+    box-shadow:
+      0 28px 72px -14px rgba(2, 6, 16, 0.84),
+      0 6px 18px -6px rgba(2, 6, 16, 0.52);
+  }
+
+  /* ==========================================================================
+     TIER 1: Recessed Track & Clean Gliding Thumb
+     ========================================================================== */
+  .segmented-track {
+    background-color: var(--glass-bg-1);
+    border: 1px solid var(--glass-border-1);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  }
+
+  .dark .segmented-track {
+    background-color: var(--glass-bg-1);
+    border-color: var(--glass-border-1);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+
+  .segmented-thumb {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
+  }
+
+  .dark .segmented-thumb {
+    background-color: #1F2B42;
+    border-color: rgba(226, 236, 255, 0.12);
+    box-shadow: 0 1px 3px rgba(2, 6, 16, 0.35);
+  }
+
+  /* Tactile Filter Chip */
+  .filter-chip {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.085);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+    transition:
+      background-color 0.16s ease,
+      border-color 0.16s ease,
+      color 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  .filter-chip:hover {
+    background-color: #F8FAFC;
+    border-color: rgba(15, 23, 42, 0.14);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+
+  .dark .filter-chip {
+    background-color: #141C2B;
+    border-color: rgba(226, 236, 255, 0.1);
+    box-shadow: 0 1px 2px rgba(2, 6, 16, 0.22);
+  }
+
+  .dark .filter-chip:hover {
+    background-color: #1B2539;
+    border-color: rgba(226, 236, 255, 0.16);
+    box-shadow: 0 2px 5px -1px rgba(2, 6, 16, 0.32);
+  }
+
+  /* Squircle Icon Surface */
+  .squircle-icon {
+    box-shadow: 0 1px 3px -1px rgba(15, 23, 42, 0.07);
+  }
+
+  .dark .squircle-icon {
+    box-shadow: 0 2px 6px -2px rgba(2, 6, 16, 0.42);
+  }
+
+  /* Subtle Top Sheen for Empty States */
+  .empty-state-card {
+    background-image: radial-gradient(
+      260px 120px at 50% 0%,
+      rgba(56, 189, 248, 0.045),
+      transparent 72%
+    );
+  }
+
+  .dark .empty-state-card {
+    background-image: radial-gradient(
+      260px 120px at 50% 0%,
+      rgba(99, 102, 241, 0.06),
+      transparent 72%
+    );
+  }
+
+  /* ==========================================================================
+     QUIET POINTER INTERACTION (No Permanent Rainbow / Glass Prism Rims)
+     ========================================================================== */
+  .specular-card {
+    position: relative;
+    isolation: isolate;
+    --spot-x: 50%;
+    --spot-y: 0%;
+    --spot-opacity: 0;
+    --tilt-rx: 0deg;
+    --tilt-ry: 0deg;
+    --parallax-x: 0px;
+    --parallax-y: 0px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* Subtle neutral hover depth for desktop pointers */
+    .specular-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--spot-opacity, 0);
+      transition: opacity 0.2s var(--ease-clinical);
+      background: radial-gradient(
+        220px circle at var(--spot-x) var(--spot-y),
+        rgba(15, 23, 42, 0.024),
+        transparent 70%
+      );
+    }
+
+    .dark .specular-card::before {
+      background: radial-gradient(
+        240px circle at var(--spot-x) var(--spot-y),
+        rgba(226, 236, 255, 0.04),
+        transparent 70%
+      );
+    }
+  }
+
+  /* Recessed Interior Control / Code Well (Tier 1) */
+  .surface-well {
+    background-color: var(--glass-bg-1);
+    border: 1px solid var(--glass-border-1);
+    border-radius: var(--radius-control);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.035);
+  }
+
+  .dark .surface-well {
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Clean Minimalist Frame for Clinical Checklists */
+  .glass-capsule-checklist {
+    background-color: transparent;
+    border: 1px solid var(--separator);
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .dark .glass-capsule-checklist {
+    border-color: var(--separator);
+    box-shadow: none;
+  }
+
+  /* Single-Elevation Depth: Flatten nested tables/checklists inside surface cards */
+  .surface-card .table-responsive-wrapper,
+  .dark .surface-card .table-responsive-wrapper,
+  .surface-card .glass-capsule-checklist,
+  .dark .surface-card .glass-capsule-checklist {
+    box-shadow: none;
+    border-radius: 12px;
+  }
+}
+
+/* ============================================================================
+   iOS-STYLE SPATIAL STACKED DEPTH STAGE
+   Recedes the entire underlying app shell when any sheet or modal opens.
+   Idle state has NO transform so fixed/sticky bars work 100% natively.
+   ============================================================================ */
+.app-spatial-stage {
+  transform-origin: center top;
+  transition:
+    transform 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+    filter 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html[data-spatial-depth='active'] {
+  background-color: #070a10;
+}
+
+html[data-spatial-depth='active'] .app-spatial-stage {
+  transform: scale(calc(0.955 + var(--spatial-drag, 0) * 0.045))
+    translate3d(0, calc(8px - var(--spatial-drag, 0) * 8px), 0);
+  border-radius: calc(22px - var(--spatial-drag, 0) * 22px);
+  filter: brightness(calc(0.93 + var(--spatial-drag, 0) * 0.07));
+  overflow-x: clip;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+html.dark[data-spatial-depth='active'] .app-spatial-stage {
+  filter: brightness(calc(0.84 + var(--spatial-drag, 0) * 0.16));
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65);
+}
+
+@media (min-width: 768px) {
+  html[data-spatial-depth='active'] .app-spatial-stage {
+    transform: scale(0.985) translate3d(0, 0, 0);
+    border-radius: 18px;
+    filter: brightness(0.95);
+  }
+
+  html.dark[data-spatial-depth='active'] .app-spatial-stage {
+    filter: brightness(0.88);
+  }
+}
+
+html[data-spatial-depth='settling'] .app-spatial-stage {
+  transform: scale(1) translate3d(0, 0, 0);
+  border-radius: 0px;
+  filter: brightness(1);
+}
+
+/* ============================================================================
+   NATIVE VIEW TRANSITIONS API CHOREOGRAPHY
+   ============================================================================ */
+@keyframes vtFadeOutSoft {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes vtFadeInSoft {
+  from {
+    opacity: 0;
+    transform: scale(1.012);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes vtZoomOutBack {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+}
+
+@keyframes vtZoomInForward {
+  from {
+    opacity: 0;
+    transform: scale(0.975) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes vtZoomOutForward {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.975) translateY(10px);
+  }
+}
+
+@keyframes vtZoomInBack {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html[data-vt-kind='tab']::view-transition-old(root) {
+  animation: vtFadeOutSoft 0.16s var(--ease-clinical) both;
+}
+
+html[data-vt-kind='tab']::view-transition-new(root) {
+  animation: vtFadeInSoft 0.22s var(--ease-clinical) both;
+}
+
+html[data-vt-kind='zoom-in']::view-transition-old(root) {
+  animation: vtZoomOutBack 0.2s var(--ease-clinical) both;
+}
+
+html[data-vt-kind='zoom-in']::view-transition-new(root) {
+  animation: vtZoomInForward 0.24s var(--ease-clinical) both;
+}
+
+html[data-vt-kind='zoom-out']::view-transition-old(root) {
+  animation: vtZoomOutForward 0.18s var(--ease-clinical) both;
+}
+
+html[data-vt-kind='zoom-out']::view-transition-new(root) {
+  animation: vtZoomInBack 0.22s var(--ease-clinical) both;
+}
+
+html[data-vt-kind='theme']::view-transition-old(root),
+html[data-vt-kind='theme']::view-transition-new(root) {
+  animation-duration: 0.24s;
+  animation-timing-function: var(--ease-clinical);
+}
+
+@keyframes appleFadeSlide {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes appleModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.975) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes appleSheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apple-enter {
+  animation: appleFadeSlide 0.2s var(--ease-clinical) backwards;
+}
+
+.apple-modal-enter {
+  animation: appleModalPop 0.18s var(--ease-clinical) both;
+}
+
+.apple-sheet-enter {
+  animation: appleSheetSlideUp 0.22s var(--ease-clinical) both;
+}
+
+@keyframes homeStaggerIn {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.home-stagger {
+  animation: homeStaggerIn 0.28s var(--ease-clinical) both;
+}
+
+/* Skip offscreen list row layout & paint work while scrolling long lists */
+.list-row-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
+}
+
+/* Zero-Gravity Tactile Floating Animation for Empty-State Illustrations */
+@keyframes zeroGravityFloat {
+  0%,
+  100% {
+    translate: 0 0px;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+.zero-gravity-float {
+  animation: zeroGravityFloat 4.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zero-gravity-float {
+    animation: none !important;
+  }
+}
+
+/* Whisper-Subtle Workspace Ambient Tints (Calm Clinical Canvas) */
+.aura-home {
+  background-image:
+    radial-gradient(640px 360px at 14% 2%, rgba(56, 189, 248, 0.085), transparent 72%),
+    radial-gradient(580px 340px at 86% 6%, rgba(129, 140, 248, 0.075), transparent 72%),
+    radial-gradient(460px 260px at 50% 18%, rgba(139, 92, 246, 0.035), transparent 74%);
+}
+
+.dark .aura-home {
+  background-image:
+    radial-gradient(640px 380px at 14% 2%, rgba(56, 189, 248, 0.08), transparent 72%),
+    radial-gradient(580px 360px at 86% 6%, rgba(99, 102, 241, 0.095), transparent 72%),
+    radial-gradient(460px 260px at 50% 18%, rgba(139, 92, 246, 0.045), transparent 74%);
+}
+
+.aura-search {
+  background-image:
+    radial-gradient(540px 320px at 18% 4%, rgba(59, 130, 246, 0.05), transparent 72%),
+    radial-gradient(480px 300px at 86% 14%, rgba(14, 165, 233, 0.04), transparent 72%);
+}
+
+.dark .aura-search {
+  background-image:
+    radial-gradient(560px 320px at 18% 4%, rgba(59, 130, 246, 0.055), transparent 72%),
+    radial-gradient(500px 300px at 86% 14%, rgba(56, 189, 248, 0.045), transparent 72%);
+}
+
+.aura-drugs {
+  background-image:
+    radial-gradient(540px 320px at 16% 4%, rgba(16, 185, 129, 0.05), transparent 72%),
+    radial-gradient(480px 300px at 84% 12%, rgba(20, 184, 166, 0.04), transparent 72%);
+}
+
+.dark .aura-drugs {
+  background-image:
+    radial-gradient(560px 320px at 16% 4%, rgba(52, 211, 153, 0.05), transparent 72%),
+    radial-gradient(500px 300px at 84% 12%, rgba(45, 212, 191, 0.045), transparent 72%);
+}
+
+.aura-guidelines {
+  background-image:
+    radial-gradient(540px 320px at 14% 4%, rgba(99, 102, 241, 0.05), transparent 72%),
+    radial-gradient(480px 300px at 86% 14%, rgba(245, 158, 11, 0.035), transparent 72%);
+}
+
+.dark .aura-guidelines {
+  background-image:
+    radial-gradient(560px 320px at 14% 4%, rgba(99, 102, 241, 0.055), transparent 72%),
+    radial-gradient(500px 300px at 86% 14%, rgba(251, 191, 36, 0.035), transparent 72%);
+}
+
+.aura-manage {
+  background-image:
+    radial-gradient(540px 320px at 18% 4%, rgba(139, 92, 246, 0.048), transparent 72%),
+    radial-gradient(480px 300px at 84% 10%, rgba(56, 189, 248, 0.038), transparent 72%);
+}
+
+.dark .aura-manage {
+  background-image:
+    radial-gradient(560px 320px at 18% 4%, rgba(139, 92, 246, 0.055), transparent 72%),
+    radial-gradient(500px 300px at 84% 10%, rgba(129, 140, 248, 0.045), transparent 72%);
+}
+
+/* Crisp Solid Spotlight Search Bar */
+.home-spotlight-bar {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.095);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px rgba(15, 23, 42, 0.045),
+    0 12px 28px -14px rgba(15, 23, 42, 0.12);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.2s var(--ease-clinical),
+    background-color 0.18s ease;
+}
+
+.home-spotlight-bar:hover {
+  background-color: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 12px rgba(15, 23, 42, 0.065),
+    0 16px 32px -14px rgba(15, 23, 42, 0.15);
+}
+
+.home-spotlight-bar:focus-within {
+  background-color: #FFFFFF;
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 16px rgba(15, 23, 42, 0.07),
+    0 0 0 3px rgba(56, 189, 248, 0.14);
+}
+
+.dark .home-spotlight-bar {
+  background-color: rgba(21, 30, 46, 0.9);
+  border-color: rgba(226, 236, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 236, 255, 0.06),
+    0 4px 14px -2px rgba(2, 6, 16, 0.5),
+    0 14px 28px -12px rgba(2, 6, 16, 0.55);
+}
+
+.dark .home-spotlight-bar:hover {
+  background-color: #182336;
+  border-color: rgba(226, 236, 255, 0.2);
+}
+
+.dark .home-spotlight-bar:focus-within {
+  background-color: #192539;
+  border-color: rgba(56, 189, 248, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 236, 255, 0.08),
+    0 8px 22px -2px rgba(2, 6, 16, 0.62),
+    0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+/* Crisp Home Content Cards */
+.home-glass-card {
+  background-color: var(--glass-bg-2);
+  border: 1px solid var(--glass-border-2);
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.035),
+    0 4px 14px -8px rgba(15, 23, 42, 0.07);
+}
+
+.dark .home-glass-card {
+  border-color: var(--glass-border-2);
+  box-shadow:
+    0 2px 10px -3px rgba(2, 6, 16, 0.45),
+    0 8px 20px -12px rgba(2, 6, 16, 0.4);
+}
+
+.home-glass-card-interactive {
+  background-color: var(--glass-bg-2);
+  border: 1px solid var(--glass-border-2);
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.035),
+    0 4px 14px -8px rgba(15, 23, 42, 0.07);
+  transition:
+    box-shadow 0.2s var(--ease-clinical),
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.home-glass-card-interactive:hover {
+  background-color: var(--glass-bg-2-hover);
+  border-color: rgba(15, 23, 42, 0.13);
+  box-shadow:
+    0 4px 12px -3px rgba(15, 23, 42, 0.07),
+    0 10px 24px -12px rgba(15, 23, 42, 0.1);
+}
+
+.dark .home-glass-card-interactive {
+  border-color: var(--glass-border-2);
+  box-shadow:
+    0 2px 10px -3px rgba(2, 6, 16, 0.45),
+    0 8px 20px -12px rgba(2, 6, 16, 0.4);
+}
+
+.dark .home-glass-card-interactive:hover {
+  background-color: var(--glass-bg-2-hover);
+  border-color: rgba(226, 236, 255, 0.16);
+  box-shadow:
+    0 10px 24px -8px rgba(2, 6, 16, 0.6);
+}
+
+/* Sculpted Architectural Library Bento Tiles */
+.home-bento-tile {
+  background-color: var(--glass-bg-2);
+  border: 1px solid var(--glass-border-2);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 2px rgba(15, 23, 42, 0.035),
+    0 8px 20px -12px rgba(15, 23, 42, 0.09);
+  transition:
+    transform 0.2s var(--ease-clinical),
+    box-shadow 0.22s var(--ease-clinical),
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.home-bento-tile:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 16px -6px rgba(15, 23, 42, 0.09),
+    0 14px 28px -14px rgba(15, 23, 42, 0.13);
+}
+
+.home-bento-tile--protocols {
+  background-image: radial-gradient(200px 140px at 96% 4%, rgba(0, 122, 255, 0.065), transparent 72%);
+}
+
+.home-bento-tile--drugs {
+  background-image: radial-gradient(200px 140px at 96% 4%, rgba(16, 185, 129, 0.065), transparent 72%);
+}
+
+.home-bento-tile--guidelines {
+  background-image: radial-gradient(200px 140px at 96% 4%, rgba(99, 102, 241, 0.07), transparent 72%);
+}
+
+.dark .home-bento-tile {
+  border-color: rgba(226, 236, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 236, 255, 0.05),
+    0 3px 12px -4px rgba(2, 6, 16, 0.5),
+    0 10px 24px -14px rgba(2, 6, 16, 0.55);
+}
+
+.dark .home-bento-tile:hover {
+  background-color: var(--glass-bg-2-hover);
+  border-color: rgba(226, 236, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 236, 255, 0.08),
+    0 12px 28px -10px rgba(2, 6, 16, 0.72);
+}
+
+.dark .home-bento-tile--protocols {
+  background-image: radial-gradient(210px 150px at 96% 4%, rgba(56, 189, 248, 0.11), transparent 72%);
+}
+
+.dark .home-bento-tile--drugs {
+  background-image: radial-gradient(210px 150px at 96% 4%, rgba(52, 211, 153, 0.11), transparent 72%);
+}
+
+.dark .home-bento-tile--guidelines {
+  background-image: radial-gradient(210px 150px at 96% 4%, rgba(129, 140, 248, 0.12), transparent 72%);
+}
+
+@keyframes starSpringPop {
+  0% {
+    transform: scale(0.72) rotate(-14deg);
+  }
+  45% {
+    transform: scale(1.3) rotate(8deg);
+  }
+  75% {
+    transform: scale(0.94) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.star-pop {
+  animation: starSpringPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes protocolJumpPulse {
+  0% {
+    background-color: rgba(124, 58, 237, 0.14);
+    box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.14);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.protocol-jump-highlight {
+  border-radius: 10px;
+  animation: protocolJumpPulse 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.dark body {
+  letter-spacing: 0.005em;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+button,
+a,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+button,
+nav,
+header,
+aside {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+article,
+.rich-text-content,
+.notion-editor {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Rich Text & Clinical Document Styles */
+.rich-text-content,
+.notion-editor {
+  line-height: 1.68;
+}
+
+.notion-editor {
+  color: var(--text-primary);
+}
+
+.notion-editor::-webkit-scrollbar {
+  width: 6px;
+}
+
+.notion-editor::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.notion-editor::-webkit-scrollbar-thumb {
+  background-color: rgba(142, 142, 147, 0.35);
+  border-radius: 9999px;
+}
+
+.notion-editor::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(142, 142, 147, 0.55);
+}
+
+/* Bullet & Numbered List Styling */
+.rich-text-content ul,
+.notion-editor ul {
+  list-style-type: disc !important;
+  list-style-position: outside !important;
+  padding-left: 1.5rem !important;
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.rich-text-content ol,
+.notion-editor ol {
+  list-style-type: decimal !important;
+  list-style-position: outside !important;
+  padding-left: 1.5rem !important;
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.rich-text-content li,
+.notion-editor li {
+  display: list-item !important;
+  margin-top: 0.28rem !important;
+  margin-bottom: 0.28rem !important;
+  padding-left: 0.22rem;
+  line-height: 1.64;
+}
+
+.rich-text-content ul ul,
+.notion-editor ul ul {
+  list-style-type: circle !important;
+  margin-top: 0.2rem !important;
+  margin-bottom: 0.2rem !important;
+  padding-left: 1.35rem !important;
+}
+
+.rich-text-content ul ul ul,
+.notion-editor ul ul ul {
+  list-style-type: square !important;
+  padding-left: 1.35rem !important;
+}
+
+.rich-text-content ol ol,
+.notion-editor ol ol {
+  list-style-type: lower-alpha !important;
+  margin-top: 0.2rem !important;
+  margin-bottom: 0.2rem !important;
+  padding-left: 1.35rem !important;
+}
+
+.rich-text-content ol ol ol,
+.notion-editor ol ol ol {
+  list-style-type: lower-roman !important;
+  padding-left: 1.35rem !important;
+}
+
+.rich-text-content ol > li::marker,
+.notion-editor ol > li::marker {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.rich-text-content p,
+.notion-editor p {
+  margin-top: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+
+.rich-text-content p:first-child,
+.notion-editor p:first-child {
+  margin-top: 0;
+}
+
+.rich-text-content p:last-child,
+.notion-editor p:last-child {
+  margin-bottom: 0;
+}
+
+.rich-text-content h1,
+.notion-editor h1 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 1.75rem;
+  margin-bottom: 0.55rem;
+  color: var(--text-primary);
+}
+
+.rich-text-content h2,
+.notion-editor h2 {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.36;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  margin-top: 1.35rem;
+  margin-bottom: 0.4rem;
+  color: var(--text-primary);
+}
+
+.rich-text-content h3,
+.notion-editor h3 {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.42;
+  font-weight: 650;
+  margin-top: 1.05rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+}
+
+.rich-text-content h1:first-child,
+.notion-editor h1:first-child,
+.rich-text-content h2:first-child,
+.notion-editor h2:first-child,
+.rich-text-content h3:first-child,
+.notion-editor h3:first-child {
+  margin-top: 0;
+}
+
+.rich-text-content strong,
+.rich-text-content b,
+.notion-editor strong,
+.notion-editor b {
+  font-weight: 600;
+}
+
+.rich-text-content em,
+.rich-text-content i,
+.notion-editor em,
+.notion-editor i {
+  font-style: italic;
+}
+
+.rich-text-content u,
+.notion-editor u {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.rich-text-content a,
+.notion-editor a {
+  color: #007AFF;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  word-break: break-word;
+}
+
+.dark .rich-text-content a,
+.dark .notion-editor a {
+  color: #409CFF;
+}
+
+.rich-text-content a:hover,
+.notion-editor a:hover {
+  opacity: 0.8;
+}
+
+.rich-text-content .rx-drug-mention {
+  color: inherit;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(109, 40, 217, 0.45);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.rich-text-content .rx-drug-mention:hover {
+  color: #5B21B6;
+  background-color: transparent;
+  text-decoration-style: solid;
+  text-decoration-color: #5B21B6;
+}
+
+.dark .rich-text-content .rx-drug-mention {
+  color: inherit;
+  background-color: transparent;
+  text-decoration-color: rgba(167, 139, 250, 0.55);
+}
+
+.dark .rich-text-content .rx-drug-mention:hover {
+  color: #C4B5FD;
+  background-color: transparent;
+  text-decoration-style: solid;
+  text-decoration-color: #C4B5FD;
+}
+
+/* Clinical Reader Prose Rhythm (Minimalist Editorial Point-of-Care Typography) */
+.protocol-reader-prose p {
+  margin-top: 0.78rem;
+  margin-bottom: 0.78rem;
+}
+
+.protocol-reader-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.075rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.protocol-reader-prose h3 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  line-height: 1.42;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  margin-top: 1.25rem;
+  margin-bottom: 0.32rem;
+  color: var(--text-primary);
+}
+
+.protocol-reader-prose ol > li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+}
+
+.protocol-reader-prose ul > li,
+.protocol-reader-prose ol > li {
+  margin-top: 0.38rem !important;
+  margin-bottom: 0.38rem !important;
+}
+
+/* Inserted 2-Line Drug Prescription Typography (Clean & Unboxed) */
+.protocol-reader-prose .rx-regimen-block {
+  margin: 0.55rem 0;
+  padding: 0;
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.protocol-reader-prose .rx-regimen-header {
+  font-size: 0.96em;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.protocol-reader-prose .rx-regimen-dose {
+  padding-left: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.notion-editor .rx-drug-mention {
+  color: inherit;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  text-decoration: none;
+  cursor: text;
+}
+
+/* Minimalist Open-Canvas Protocol Reader Overrides */
+.protocol-minimal-canvas .table-responsive-wrapper {
+  border: none !important;
+  border-top: 1px solid var(--separator) !important;
+  border-bottom: 1px solid var(--separator) !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  margin: 0.75rem 0 !important;
+}
+
+.protocol-minimal-canvas .table-scroll-shell {
+  border-radius: 0;
+}
+
+.protocol-minimal-canvas .table-scroll-shell::after {
+  display: none;
+}
+
+.protocol-minimal-canvas th,
+.protocol-minimal-canvas td {
+  border-right: none !important;
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+}
+
+.protocol-minimal-canvas th {
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--separator-strong) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.06em !important;
+  color: var(--text-tertiary) !important;
+}
+
+.protocol-minimal-canvas tbody tr:nth-child(even) td {
+  background-color: transparent !important;
+}
+
+.protocol-minimal-canvas tbody tr:hover td {
+  background-color: rgba(15, 23, 42, 0.024) !important;
+}
+
+.dark .protocol-minimal-canvas tbody tr:hover td {
+  background-color: rgba(226, 236, 255, 0.03) !important;
+}
+
+.protocol-minimal-canvas .glass-capsule-checklist {
+  border: none !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+.protocol-minimal-canvas blockquote,
+.protocol-minimal-canvas blockquote.clinical-callout-box,
+.protocol-minimal-canvas blockquote.clinical-callout-critical,
+.protocol-minimal-canvas blockquote.clinical-callout-pearl {
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 1rem 1.25rem !important;
+  margin: 1.25rem 0 !important;
+}
+
+/* Responsive Clinical Table Container + Mobile Scroll Edge Hint */
+.table-scroll-shell {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 16px;
+}
+
+.table-scroll-shell .table-responsive-wrapper {
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .table-scroll-shell::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    bottom: 1px;
+    width: 24px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    pointer-events: none;
+    background: linear-gradient(to left, rgba(255, 255, 255, 0.92), transparent);
+  }
+
+  .dark .table-scroll-shell::after {
+    background: linear-gradient(to left, rgba(20, 28, 43, 0.92), transparent);
+  }
+}
+
+.table-responsive-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-x pan-y;
+  margin: 1rem 0;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border-2);
+  background-color: var(--glass-bg-2);
+  box-shadow: 0 1px 4px -1px rgba(15, 23, 42, 0.045);
+  display: block;
+  position: relative;
+}
+
+.dark .table-responsive-wrapper {
+  border-color: var(--glass-border-2);
+  box-shadow: 0 2px 10px -3px rgba(2, 6, 16, 0.42);
+}
+
+.table-responsive-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-responsive-wrapper::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 9999px;
+}
+
+.table-responsive-wrapper::-webkit-scrollbar-thumb {
+  background-color: rgba(142, 142, 147, 0.45);
+  border-radius: 9999px;
+}
+
+.table-responsive-wrapper table,
+.rich-text-content .table-responsive-wrapper table {
+  width: 100% !important;
+  min-width: 520px !important;
+  table-layout: auto !important;
+  border-collapse: collapse !important;
+  margin: 0 !important;
+  border: none !important;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.rich-text-content > table,
+.notion-editor > table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  border-radius: 12px;
+  border: 1px solid var(--separator);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.rich-text-content th,
+.notion-editor th {
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  text-align: left;
+  padding: 0.7rem 0.95rem;
+  border-bottom: 1px solid var(--separator);
+  border-right: 1px solid var(--separator);
+  white-space: nowrap;
+}
+
+.rich-text-content td,
+.notion-editor td {
+  padding: 0.7rem 0.95rem;
+  border-bottom: 1px solid var(--separator);
+  border-right: 1px solid var(--separator);
+  vertical-align: top;
+  min-width: 90px;
+}
+
+.rich-text-content tbody tr:nth-child(even) td {
+  background-color: rgba(15, 23, 42, 0.016);
+}
+
+.dark .rich-text-content tbody tr:nth-child(even) td {
+  background-color: rgba(226, 236, 255, 0.02);
+}
+
+.rich-text-content tbody tr:hover td {
+  background-color: rgba(15, 23, 42, 0.032);
+}
+
+.dark .rich-text-content tbody tr:hover td {
+  background-color: rgba(226, 236, 255, 0.042);
+}
+
+.rich-text-content tr:last-child td,
+.notion-editor tr:last-child td {
+  border-bottom: none;
+}
+
+.rich-text-content th:last-child,
+.notion-editor th:last-child,
+.rich-text-content td:last-child,
+.notion-editor td:last-child {
+  border-right: none;
+}
+
+/* Blockquote / Clinical Pearls */
+.rich-text-content blockquote,
+.notion-editor blockquote {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--separator);
+  border-radius: 14px;
+  padding: 0.95rem 1.15rem;
+  margin: 1rem 0;
+  color: var(--text-primary);
+}
+
+/* Code & Highlight */
+.rich-text-content code,
+.notion-editor code {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--separator);
+  color: var(--text-primary);
+  padding: 0.12rem 0.42rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.83em;
+}
+
+.rich-text-content mark,
+.notion-editor mark {
+  background-color: rgba(255, 204, 0, 0.32);
+  color: #5C4400;
+  padding: 0.05rem 0.25rem;
+  border-radius: 4px;
+}
+
+.dark .rich-text-content mark,
+.dark .notion-editor mark {
+  background-color: rgba(255, 214, 10, 0.22);
+  color: #FFE57F;
+}
+
+.rich-text-content hr,
+.notion-editor hr {
+  border: 0;
+  height: 1px;
+  background-color: var(--separator);
+  margin: 1.5rem 0;
+}
+
+/* Clinical Callout / Alert Box Variants (Minimalist Editorial Framing) */
+.rich-text-content blockquote.clinical-callout-box,
+.notion-editor blockquote.clinical-callout-box,
+.clinical-callout-box {
+  display: block;
+  margin: 1.1rem 0;
+  padding: 0.95rem 1.2rem;
+  border-radius: 14px;
+  background-color: rgba(255, 149, 0, 0.055);
+  border: 1px solid rgba(255, 149, 0, 0.19);
+  color: #7A4300;
+  font-size: 0.89rem;
+  line-height: 1.65;
+  font-style: normal;
+}
+
+.dark .rich-text-content blockquote.clinical-callout-box,
+.dark .notion-editor blockquote.clinical-callout-box,
+.dark .clinical-callout-box {
+  background-color: rgba(255, 159, 10, 0.085);
+  border-color: rgba(255, 159, 10, 0.21);
+  color: #FFD699;
+}
+
+.rich-text-content blockquote.clinical-callout-critical,
+.notion-editor blockquote.clinical-callout-critical,
+.clinical-callout-critical {
+  display: block;
+  margin: 1.1rem 0;
+  padding: 0.95rem 1.2rem;
+  border-radius: 14px;
+  background-color: rgba(244, 63, 94, 0.055);
+  border: 1px solid rgba(244, 63, 94, 0.19);
+  color: #881337;
+  font-size: 0.89rem;
+  line-height: 1.65;
+  font-style: normal;
+}
+
+.dark .rich-text-content blockquote.clinical-callout-critical,
+.dark .notion-editor blockquote.clinical-callout-critical,
+.dark .clinical-callout-critical {
+  background-color: rgba(244, 63, 94, 0.085);
+  border-color: rgba(251, 113, 133, 0.21);
+  color: #FECDD3;
+}
+
+.rich-text-content blockquote.clinical-callout-pearl,
+.notion-editor blockquote.clinical-callout-pearl,
+.clinical-callout-pearl {
+  display: block;
+  margin: 1.1rem 0;
+  padding: 0.95rem 1.2rem;
+  border-radius: 14px;
+  background-color: rgba(14, 165, 233, 0.055);
+  border: 1px solid rgba(14, 165, 233, 0.18);
+  color: #0C4A6E;
+  font-size: 0.89rem;
+  line-height: 1.65;
+  font-style: normal;
+}
+
+.dark .rich-text-content blockquote.clinical-callout-pearl,
+.dark .notion-editor blockquote.clinical-callout-pearl,
+.dark .clinical-callout-pearl {
+  background-color: rgba(56, 189, 248, 0.085);
+  border-color: rgba(56, 189, 248, 0.2);
+  color: #BAE6FD;
+}
+
+/* Interactive Checklist Styling inside Editor */
+.notion-editor ul.clinical-checklist,
+.rich-text-content ul.clinical-checklist {
+  list-style-type: none !important;
+  padding-left: 0 !important;
+  margin: 0.75rem 0 !important;
+  border: 1px solid var(--separator);
+  border-radius: 14px;
+  background-color: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.notion-editor ul.clinical-checklist li,
+.rich-text-content ul.clinical-checklist li {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0 !important;
+  padding: 0.55rem 0.85rem !important;
+  border-bottom: 1px solid var(--separator);
+}
+
+.notion-editor ul.clinical-checklist li:last-child,
+.rich-text-content ul.clinical-checklist li:last-child {
+  border-bottom: none;
+}
+
+.notion-editor ul.clinical-checklist li::before,
+.rich-text-content ul.clinical-checklist li::before {
+  content: '☐';
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* In-Protocol Find Match Highlights */
+.rx-find-match {
+  background-color: rgba(250, 204, 21, 0.38) !important;
+  color: inherit !important;
+  border-radius: 4px;
+  padding: 0.02em 0.12em;
+}
+
+.dark .rx-find-match {
+  background-color: rgba(250, 204, 21, 0.28) !important;
+}
+
+.rx-find-match-active {
+  background-color: rgba(245, 158, 11, 0.78) !important;
+  color: #0F172A !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45);
+}
+
+.notion-editor:empty::before,
+.notion-editor[data-empty='true']::before {
+  content: attr(data-placeholder);
+  color: var(--text-tertiary);
+  pointer-events: none;
+  font-style: normal;
+  display: block;
+}
+
+/* Standardized Light-Paper Sheet (Screen Preview Modal, including Dark Mode) */
+.clinical-paper-light,
+.dark .clinical-paper-light {
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --separator: #cbd5e1;
+  --separator-strong: #94a3b8;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-tertiary: #475569;
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.clinical-paper-light .surface-card,
+.dark .clinical-paper-light .surface-card,
+.clinical-paper-light .surface-well,
+.dark .clinical-paper-light .surface-well,
+.clinical-paper-light .table-responsive-wrapper,
+.dark .clinical-paper-light .table-responsive-wrapper,
+.clinical-paper-light .glass-capsule-checklist,
+.dark .clinical-paper-light .glass-capsule-checklist {
+  background-color: #ffffff;
+  background-image: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.clinical-paper-light .rich-text-content a,
+.dark .clinical-paper-light .rich-text-content a {
+  color: #0369a1;
+}
+
+.clinical-paper-light .rich-text-content .rx-drug-mention,
+.dark .clinical-paper-light .rich-text-content .rx-drug-mention {
+  color: inherit;
+  background-color: transparent;
+  padding: 0;
+  border-bottom: none;
+  text-decoration: none;
+  cursor: text;
+}
+
+.clinical-paper-light .protocol-reader-prose ul > li::marker,
+.dark .clinical-paper-light .protocol-reader-prose ul > li::marker {
+  color: #334155;
+}
+
+.clinical-paper-light .table-scroll-shell::after,
+.dark .clinical-paper-light .table-scroll-shell::after {
+  display: none;
+}
+
+.clinical-paper-light .rich-text-content mark,
+.dark .clinical-paper-light .rich-text-content mark {
+  background-color: #fef08a;
+  color: #0f172a;
+}
+
+.clinical-paper-light .rich-text-content blockquote.clinical-callout-box,
+.dark .clinical-paper-light .rich-text-content blockquote.clinical-callout-box,
+.clinical-paper-light .clinical-callout-box,
+.dark .clinical-paper-light .clinical-callout-box {
+  background-color: #fffbeb;
+  border-color: #f59e0b;
+  color: #78350f;
+}
+
+.clinical-paper-light .rich-text-content blockquote.clinical-callout-critical,
+.dark .clinical-paper-light .rich-text-content blockquote.clinical-callout-critical,
+.clinical-paper-light .clinical-callout-critical,
+.dark .clinical-paper-light .clinical-callout-critical {
+  background-color: #fff1f2;
+  border-color: #fb7185;
+  color: #881337;
+}
+
+.clinical-paper-light .rich-text-content blockquote.clinical-callout-pearl,
+.dark .clinical-paper-light .rich-text-content blockquote.clinical-callout-pearl,
+.clinical-paper-light .clinical-callout-pearl,
+.dark .clinical-paper-light .clinical-callout-pearl {
+  background-color: #f0f9ff;
+  border-color: #38bdf8;
+  color: #0c4a6e;
+}
+
+/* ============================================================================
+   STANDARDIZED CLINICAL DOCUMENT PRINT / PDF STYLES
+   ============================================================================ */
+@page {
+  size: auto;
+  margin: 14mm 15mm 16mm 15mm;
+}
+
+@media print {
+  :root,
+  .dark {
+    --bg-canvas: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --bg-elevated: #ffffff !important;
+    --bg-secondary: #f8fafc !important;
+    --bg-tertiary: #f1f5f9 !important;
+    --separator: #cbd5e1 !important;
+    --separator-strong: #94a3b8 !important;
+    --text-primary: #0f172a !important;
+    --text-secondary: #334155 !important;
+    --text-tertiary: #475569 !important;
+    color-scheme: light !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .clinical-print-document .max-w-\[66ch\] {
+    max-width: none !important;
+  }
+
+  .clinical-print-document,
+  .clinical-print-document .surface-card,
+  .clinical-print-document .surface-well,
+  .clinical-print-document .home-glass-card {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+
+  .clinical-print-document h1,
+  .clinical-print-document h2,
+  .clinical-print-document h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #0f172a !important;
+  }
+
+  .clinical-print-document .table-scroll-shell::after {
+    display: none !important;
+  }
+
+  .clinical-print-document .rich-text-content .rx-drug-mention {
+    color: inherit !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    border-bottom: none !important;
+    text-decoration: none !important;
+  }
+
+  .clinical-print-document .protocol-reader-prose ul > li::marker {
+    color: #334155 !important;
+  }
+
+  .clinical-print-document .table-responsive-wrapper {
+    overflow: visible !important;
+    border-color: #cbd5e1 !important;
+    border-radius: 6px !important;
+    background: #ffffff !important;
+  }
+
+  .clinical-print-document .table-responsive-wrapper table,
+  .clinical-print-document .rich-text-content > table,
+  .clinical-print-document table {
+    min-width: 0 !important;
+    width: 100% !important;
+    font-size: 9pt !important;
+  }
+
+  .clinical-print-document th {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    white-space: normal !important;
+  }
+
+  .clinical-print-document td {
+    min-width: 0 !important;
+    color: #0f172a !important;
+  }
+
+  .clinical-print-document thead {
+    display: table-header-group;
+  }
+
+  .clinical-print-document tr,
+  .clinical-print-document blockquote,
+  .clinical-print-document .clinical-callout-box,
+  .clinical-print-document .clinical-callout-critical,
+  .clinical-print-document .clinical-callout-pearl {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .clinical-print-document .clinical-callout-box {
+    background-color: #fffbeb !important;
+    border-color: #f59e0b !important;
+    color: #78350f !important;
+  }
+
+  .clinical-print-document .clinical-callout-critical {
+    background-color: #fff1f2 !important;
+    border-color: #fb7185 !important;
+    color: #881337 !important;
+  }
+
+  .clinical-print-document .clinical-callout-pearl {
+    background-color: #f0f9ff !important;
+    border-color: #38bdf8 !important;
+    color: #0c4a6e !important;
+  }
+
+  .clinical-print-document mark {
+    background-color: #fef08a !important;
+    color: #0f172a !important;
+  }
+}
+
